@@ -29,4 +29,17 @@ public class TodoClient implements TodoService {
         HttpResponse<String> response = client.send(request,HttpResponse.BodyHandlers.ofString());
         return objectMapper.readValue(response.body(), new TypeReference<List<Todo>>() {});
     }
+
+    @Override
+    public Todo getTodoById(int id) throws IOException, InterruptedException, TodoNotFoundException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(apiUrl + "/" + id))
+                .GET()
+                .build();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() == 404) {
+            throw new TodoNotFoundException("Todo with id " + id + " not found.");
+        }
+        return objectMapper.readValue(response.body(), Todo.class);
+    }
 }
