@@ -3,6 +3,7 @@ package org.example.todo;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.net.http.HttpResponse;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -31,5 +32,12 @@ class TodoClientTest {
         Exception exception = assertThrows(TodoNotFoundException.class, () -> {
             todoClient.getTodoById(9999);
         });
+    }
+
+    @Test
+    void createTodo() throws IOException, InterruptedException {
+        Todo newTodo = new Todo(1, null, "New Todo", false);
+        HttpResponse<String> response = todoClient.createTodo(newTodo);
+        assertEquals(201, response.statusCode());
     }
 }
