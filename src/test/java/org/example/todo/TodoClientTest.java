@@ -16,4 +16,20 @@ class TodoClientTest {
         List<Todo> todos = todoClient.fetchTodos();
         assertEquals(200,todos.size());
     }
+
+    @Test
+    void getTodoById() throws IOException, InterruptedException, TodoNotFoundException {
+        Todo todo = todoClient.getTodoById(1);
+        assertEquals(1,todo.id());
+        assertEquals(1,todo.userId());
+        assertEquals("delectus aut autem",todo.title());
+        assertFalse(todo.completed());
+    }
+
+    @Test
+    void getTodoById_NotFound() {
+        Exception exception = assertThrows(TodoNotFoundException.class, () -> {
+            todoClient.getTodoById(9999);
+        });
+    }
 }
