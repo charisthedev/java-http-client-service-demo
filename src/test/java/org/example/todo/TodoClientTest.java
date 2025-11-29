@@ -40,4 +40,17 @@ class TodoClientTest {
         HttpResponse<String> response = todoClient.createTodo(newTodo);
         assertEquals(201, response.statusCode());
     }
+
+    @Test
+    void updateTodo() throws IOException, InterruptedException {
+        Todo updatedTodo = new Todo(1, 1, "Updated Todo", true);
+        HttpResponse<String> response = todoClient.updateTodo(1, updatedTodo);
+        assertEquals(200, response.statusCode());
+    }
+
+    @Test
+    void deleteTodo() throws IOException, InterruptedException {
+        HttpResponse<String> response = todoClient.deleteTodo(1);
+        assertEquals(200, response.statusCode());
+    }
 }
